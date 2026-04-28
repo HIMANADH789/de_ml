@@ -1,0 +1,132 @@
+Experiment 1:
+which hadoop
+hdfs dfs -ls /
+
+
+hdfs dfs -mkdir -p /user/cloudera/lab/data
+
+
+echo "Hello Hadoop Lab Exam" > file1.txt
+hdfs dfs -put file1.txt /user/cloudera/lab/data
+hdfs dfs -ls /user/cloudera/lab/data
+
+
+hdfs dfs -cat /user/cloudera/lab/data/file1.txt
+hdfs dfs -get /user/cloudera/lab/data/file1.txt copied.txt
+cat copied.txt
+
+
+Experiment 3:
+
+cat > user.txt
+12,23,age33_stateca_genderm
+11,20,age12_stateny_genderf
+13,24,age28_stateca_genderf
+
+
+CREATE DATABASE IF NOT EXISTS labdb;
+USE labdb;
+
+DROP TABLE IF EXISTS userdata;
+
+CREATE TABLE userdata (
+date STRING,
+id STRING,
+properties STRING
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+LINES TERMINATED BY '\n'
+STORED AS TEXTFILE;
+
+LOAD DATA LOCAL INPATH '/home/cloudera/user.txt'
+OVERWRITE INTO TABLE userdata;
+
+SELECT * FROM userdata;
+
+SELECT
+regexp_extract(properties,'state([a-z]+)',1) AS state,
+COUNT(*) AS cnt
+FROM userdata
+GROUP BY regexp_extract(properties,'state([a-z]+)',1);
+
+SELECT
+MIN(CAST(regexp_extract(properties,'age([0-9]+)',1) AS INT)) AS min_value,
+MAX(CAST(regexp_extract(properties,'age([0-9]+)',1) AS INT)) AS max_value,
+COUNT(DISTINCT regexp_extract(properties,'age([0-9]+)',1)) AS unique_values
+FROM userdata;
+
+SELECT
+regexp_extract(properties,'state([a-z]+)',1) AS state,
+COUNT(*) AS records
+FROM userdata
+GROUP BY regexp_extract(properties,'state([a-z]+)',1);
+
+
+
+Experiment 2:
+
+# Create input file
+cat > input.txt
+hello hadoop hello world
+big data hadoop world
+# Press Ctrl + D
+
+# Create HDFS input folder
+hdfs dfs -mkdir -p /user/cloudera/wcinput
+
+# Upload file to HDFS
+hdfs dfs -put input.txt /user/cloudera/wcinput
+
+#create file and then code
+gedit WordCount.java
+
+# Compile Java program
+javac -classpath `hadoop classpath` -d . WordCount.java
+
+# Create JAR file
+jar -cvf wc.jar WordCount*.class
+
+# Remove old output folder if exists
+hdfs dfs -rm -r /user/cloudera/wcoutput
+
+# Run MapReduce Word Count Job
+hadoop jar wc.jar WordCount /user/cloudera/wcinput /user/cloudera/wcoutput
+
+# View output
+hdfs dfs -cat /user/cloudera/wcoutput/part-r-00000
+
+
+
+Experiment 4:
+
+use studentdb
+
+db
+
+show dbs
+
+db.students.insertMany([
+ {id:1,name:"Ravi",age:21,city:"Hyderabad"},
+ {id:2,name:"Priya",age:22,city:"Chennai"},
+ {id:3,name:"Arun",age:20,city:"Hyderabad"},
+ {id:4,name:"Neha",age:23,city:"Delhi"}
+])
+
+db.students.find().pretty()
+
+db.students.find({name:"Ravi"})
+
+db.students.find({age:{$gt:21}})
+
+db.students.find({},{name:1,city:1,_id:0})
+
+db.students.updateOne(
+ {name:"Ravi"},
+ {$set:{age:25}}
+)
+
+db.students.deleteOne({name:"Neha"})
+
+db.students.count()
+
