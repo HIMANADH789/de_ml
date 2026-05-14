@@ -80,6 +80,9 @@ hdfs dfs -put input.txt /user/cloudera/wcinput
 
 #create file and then code
 gedit WordCount.java
+// rm WordCount.java
+// wget --no-check-certificate \
+// https://raw.githubusercontent.com/HIMANADH789/de_ml/main/WordCount.java
 
 # Compile Java program
 javac -classpath `hadoop classpath` -d . WordCount.java
