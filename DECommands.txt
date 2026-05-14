@@ -132,4 +132,19 @@ db.students.updateOne(
 db.students.deleteOne({name:"Neha"})
 
 db.students.count()
+db.orders.aggregate([
+  // Stage 1: Filter for Urgent orders only
+  { $match: { status: "Urgent" } },
+  
+  // Stage 2: Group by customerId and calculate totals
+  { $group: { 
+      _id: "$customerId", 
+      totalSpent: { $sum: "$price" },
+      orderCount: { $sum: 1 }
+    } 
+  },
+  
+  // Stage 3: Sort by highest spender first
+  { $sort: { totalSpent: -1 } }
+])
 
